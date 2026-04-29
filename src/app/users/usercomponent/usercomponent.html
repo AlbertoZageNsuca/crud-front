@@ -1,0 +1,122 @@
+<div class="users-page">
+
+  <div class="page-header">
+    <div class="page-title">
+      <span class="title-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Utilizadores</h1>
+        <p>{{ users.length }} conta(s) registada(s)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:56px">#</th>
+          <th>Nome</th>
+          <th>Email</th>
+          <th style="width:150px">Role</th>
+          <th style="width:200px; text-align:right">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users; track user.id) {
+          <tr>
+            <td><span class="id-badge">{{ user.id }}</span></td>
+            <td>
+              <div class="user-info">
+                <span class="avatar-sm">{{ user.name.charAt(0).toUpperCase() }}</span>
+                <span>{{ user.name }}</span>
+              </div>
+            </td>
+            <td><span class="text-white">{{ user.email }}</span></td>
+            <td>
+              <select class="role-select" [value]="user.role" (change)="changeRole(user, $event)">
+                <option value="user">Utilizador</option>
+                <option value="admin">Admin</option>
+              </select>
+            </td>
+            <td>
+              <div class="actions-cell">
+                @if (isAdmin) {
+                  <button class="btn-action view" (click)="openProductsModal(user)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/>
+                    </svg>
+                    Produtos
+                  </button>
+                }
+                <button class="btn-action delete" (click)="deleteUser(user)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                  </svg>
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">
+              <div class="empty-state">
+                <p>Nenhum utilizador encontrado</p>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Modal Produtos via ModalComponent -->
+<app-modal
+  [title]="selectedUser ? 'Produtos de ' + selectedUser.name : 'Produtos'"
+  icon="view"
+  [isOpen]="showProductsModal"
+  (closed)="closeModal()">
+
+  <div class="modal-body">
+    @if (loadingProducts) {
+      <div class="loading">
+        <span class="spinner"></span> A carregar produtos...
+      </div>
+    } @else if (userProducts.length === 0) {
+      <div class="empty-modal">
+        <p>Este utilizador nao tem produtos.</p>
+      </div>
+    } @else {
+      <table class="inner-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Preco</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of userProducts; track product.id) {
+            <tr>
+              <td><span class="id-badge">{{ product.id }}</span></td>
+              <td>{{ product.name }}</td>
+              <td><span class="price-badge">{{ product.price | currency:'AOA':'symbol':'1.2-2' }}</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+
+  <div class="modal-footer">
+    <span class="products-count">{{ userProducts.length }} produto(s)</span>
+    <button class="btn-cancel" (click)="closeModal()">Fechar</button>
+  </div>
+
+</app-modal>

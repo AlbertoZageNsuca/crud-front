@@ -1,0 +1,44 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <span class="auth-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+      </span>
+      <h1>Entrar</h1>
+      <p>Acede à tua conta</p>
+    </div>
+
+    <div class="auth-body">
+      @if (error) {
+        <div class="alert-error">{{ error }}</div>
+      }
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" [(ngModel)]="form.email" placeholder="teu@email.com"/>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" [(ngModel)]="form.password" placeholder="••••••••"/>
+      </div>
+
+      <button class="btn-submit" (click)="login()" [disabled]="loading">
+        @if (loading) {
+          <span class="spinner"></span> A entrar...
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+          </svg>
+          Entrar
+        }
+      </button>
+    </div>
+
+    <div class="auth-footer">
+      Não tens conta? <a routerLink="/register">Registar</a>
+    </div>
+  </div>
+</div>

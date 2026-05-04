@@ -37,10 +37,8 @@ export class AuthService {
     return this.http.post<AuthResponse>(`${this.apiURL}/login`, payload).pipe(
       tap(res => {
         localStorage.setItem('token', res.access_token);
-        // Após login, busca os dados do user e guarda o role
         this.me().subscribe(user => {
           localStorage.setItem('role', user.role);
-          localStorage.setItem('user', JSON.stringify(user));
         });
       })
     );
@@ -52,7 +50,6 @@ export class AuthService {
         localStorage.setItem('token', res.access_token);
         this.me().subscribe(user => {
           localStorage.setItem('role', user.role);
-          localStorage.setItem('user', JSON.stringify(user));
         });
       })
     );
@@ -63,7 +60,6 @@ export class AuthService {
       tap(() => {
         localStorage.removeItem('token');
         localStorage.removeItem('role');
-        localStorage.removeItem('user');
       })
     );
   }
@@ -73,14 +69,7 @@ export class AuthService {
   }
 
   updateProfile(data: Partial<User>): Observable<any> {
-    return this.http.put(`${this.apiURL}/profile`, data).pipe(
-      tap((res: any) => {
-        if (res.user) {
-          localStorage.setItem('user', JSON.stringify(res.user));
-          localStorage.setItem('role', res.user.role);
-        }
-      })
-    );
+    return this.http.put(`${this.apiURL}/profile`, data); 
   }
 
   getToken(): string | null {
@@ -99,8 +88,7 @@ export class AuthService {
     return this.getRole() === 'admin';
   }
 
-  getCachedUser(): User | null {
-    const u = localStorage.getItem('user');
-    return u ? JSON.parse(u) : null;
+  getCachedUser():null {
+    return null;
   }
 }

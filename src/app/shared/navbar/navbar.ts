@@ -25,10 +25,7 @@ export class NavbarComponent implements OnInit {
   }
 
   private loadUser(): void {
-    const cached = this.auth.getCachedUser();
-    if (cached) {
-      this.user = cached;
-    } else if (this.auth.isLoggedIn()) {
+     if (this.auth.isLoggedIn()) {
       this.auth.me().subscribe({
         next: (u) => this.user = u,
         error: () => {}

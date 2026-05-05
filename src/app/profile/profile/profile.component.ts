@@ -21,18 +21,13 @@ export class ProfileComponent implements OnInit {
   constructor(private auth: AuthService, private router: Router) {}
 
   ngOnInit(): void {
-    const cached = this.auth.getCachedUser();
-    if (cached) {
-      this.user = cached;
-      this.form = { name: cached.name, email: cached.email };
-    }
     this.auth.me().subscribe({
-      next: (user) => {
-        this.user = user;
-        this.form = { name: user.name, email: user.email };
+      next:(user)=>{
+        this.user=user;
+        this.form={name: user.name, email: user.email}
       },
-      error: () => this.router.navigate(['/login'])
-    });
+      error:()=>this.router.navigate(['/login'])
+    })
   }
 
   saveProfile(): void {
@@ -56,8 +51,8 @@ export class ProfileComponent implements OnInit {
   }
 
   logout(): void {
-
     localStorage.removeItem('token');
+    localStorage.removeItem('role');
     this.auth.logout().subscribe({
       next: () => this.router.navigate(['/login']),
       error: () => this.router.navigate(['/login'])

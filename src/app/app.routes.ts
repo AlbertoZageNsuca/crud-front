@@ -1,15 +1,18 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './auth.guard';
 import { adminGuard } from './admin.guard-guard';
+import { loggedGuard } from './logged.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'products', pathMatch: 'full' },
   {
     path: 'login',
+    canActivate:[loggedGuard],
     loadComponent: () => import('./login/login/login.component').then(m => m.LoginComponent)
   },
   {
     path: 'register',
+    canActivate: [loggedGuard],
     loadComponent: () => import('./register/register/register.component').then(m => m.RegisterComponent)
   },
   {

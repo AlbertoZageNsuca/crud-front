@@ -1,6 +1,5 @@
 <div class="products-page">
 
-  <!-- Header -->
   <div class="page-header">
     <div class="page-title">
       <span class="title-icon">
@@ -10,7 +9,7 @@
       </span>
       <div>
         <h1>Produtos</h1>
-        <p>{{ products.length }} produto(s) encontrado(s)</p>
+        <p>{{ (products$ | async)?.length || 0 }} produto(s) encontrado(s)</p>
       </div>
     </div>
     <button class="btn-create" (click)="openCreateModal()">
@@ -21,19 +20,18 @@
     </button>
   </div>
 
-  <!-- Tabela -->
   <div class="table-card">
     <table>
       <thead>
         <tr>
           <th style="width:56px">#</th>
           <th>Nome</th>
-          <th style="width:160px">Preço</th>
-          <th style="width:180px; text-align:right">Ações</th>
+          <th style="width:160px">Preco</th>
+          <th style="width:180px; text-align:right">Acoes</th>
         </tr>
       </thead>
       <tbody>
-        @for (product of products; track product.id) {
+        @for (product of (products$ | async) || []; track product.id) {
           <tr>
             <td><span class="id-badge">{{ product.id }}</span></td>
             <td>
@@ -86,11 +84,17 @@
   <div class="modal-body">
     <div class="form-group">
       <label>Nome do Produto</label>
-      <input type="text" [(ngModel)]="newProduct.name" placeholder="Ex: Smartphone XYZ"/>
+      <input type="text" [(ngModel)]="newProduct.name" placeholder="Ex: Smartphone XYZ" [class.input-error]="createErrors['name']"/>
+      @if (createErrors['name']) {
+        <span class="field-error">{{ createErrors['name'] }}</span>
+      }
     </div>
     <div class="form-group">
-      <label>Preço (Kz)</label>
-      <input type="number" [(ngModel)]="newProduct.price" placeholder="0.00" step="0.01" min="0"/>
+      <label>Preco (Kz)</label>
+      <input type="number" [(ngModel)]="newProduct.price" placeholder="0.00" step="0.01" min="0" [class.input-error]="createErrors['price']"/>
+      @if (createErrors['price']) {
+        <span class="field-error">{{ createErrors['price'] }}</span>
+      }
     </div>
   </div>
   <div class="modal-footer">
@@ -109,11 +113,17 @@
   <div class="modal-body">
     <div class="form-group">
       <label>Nome do Produto</label>
-      <input type="text" [(ngModel)]="editProduct.name" placeholder="Nome do produto"/>
+      <input type="text" [(ngModel)]="editProduct.name" placeholder="Nome do produto" [class.input-error]="editErrors['name']"/>
+      @if (editErrors['name']) {
+        <span class="field-error">{{ editErrors['name'] }}</span>
+      }
     </div>
     <div class="form-group">
-      <label>Preço (Kz)</label>
-      <input type="number" [(ngModel)]="editProduct.price" placeholder="0.00" step="0.01" min="0"/>
+      <label>Preco (Kz)</label>
+      <input type="number" [(ngModel)]="editProduct.price" placeholder="0.00" step="0.01" min="0" [class.input-error]="editErrors['price']"/>
+      @if (editErrors['price']) {
+        <span class="field-error">{{ editErrors['price'] }}</span>
+      }
     </div>
   </div>
   <div class="modal-footer">
@@ -122,7 +132,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
       </svg>
-      Guardar Alterações
+      Guardar Alteracoes
     </button>
   </div>
 </app-modal>

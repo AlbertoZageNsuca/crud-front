@@ -12,12 +12,21 @@ export class ProductService {
   private productsSubject = new BehaviorSubject<Product[]>([]);
   products$ = this.productsSubject.asObservable();
 
+  private trashedSubject = new BehaviorSubject<Product[]>([]);
+  trashed$ = this.trashedSubject.asObservable();
+
   constructor(private http: HttpClient) {}
 
   fetchProducts(): void {
     this.http.get<{ data: Product[] }>(`${this.apiURL}/products`).pipe(
       map(res => res.data)
     ).subscribe(data => this.productsSubject.next(data));
+  }
+
+  fetchTrashed(): void {
+    this.http.get<{ data: Product[] }>(`${this.apiURL}/products/trashed`).pipe(
+      map(res => res.data)
+    ).subscribe(data => this.trashedSubject.next(data));
   }
 
   getProducts(): Observable<Product[]> {
@@ -49,7 +58,25 @@ export class ProductService {
 
   deleteProduct(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiURL}/products/${id}`).pipe(
-      tap(() => this.fetchProducts())
+      tap(() => {
+        this.fetchProducts();
+        this.fetchTrashed();
+      })
+    );
+  }
+
+  restoreProduct(id: number): Observable<any> {
+    return this.http.patch(`${this.apiURL}/products/${id}/restore`, {}).pipe(
+      tap(() => {
+        this.fetchProducts();
+        this.fetchTrashed();
+      })
+    );
+  }
+
+  forceDeleteProduct(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiURL}/products/${id}/force`).pipe(
+      tap(() => this.fetchTrashed())
     );
   }
 }

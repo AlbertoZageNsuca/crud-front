@@ -16,6 +16,11 @@ export const routes: Routes = [
     loadComponent: () => import('./register/register/register.component').then(m => m.RegisterComponent)
   },
   {
+  path: 'products/trashed',
+  canActivate: [authGuard],
+  loadComponent: () => import('./products/trashed/trashed.component').then(m => m.TrashedComponent)
+  },
+  {
     path: 'products',
     canActivate: [authGuard],
     loadComponent: () => import('./products/index/index').then(m => m.Index)

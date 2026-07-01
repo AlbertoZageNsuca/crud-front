@@ -7,7 +7,7 @@ import { Product } from './product';
   providedIn: 'root',
 })
 export class ProductService {
-  private apiURL = 'http://localhost:8000/api';
+  private apiURL = 'https://api-laravel-jwt.onrender.com/api';
 
   private productsSubject = new BehaviorSubject<Product[]>([]);
   products$ = this.productsSubject.asObservable();

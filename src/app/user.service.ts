@@ -12,7 +12,7 @@ export interface User {
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
-  private apiURL = 'http://localhost:8000/api';
+  private apiURL = 'https://api-laravel-jwt.onrender.com/api';
 
   constructor(private http: HttpClient) {}
 

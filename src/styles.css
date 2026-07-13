@@ -674,7 +674,41 @@ tbody tr:hover { background: rgba(108,99,255,0.04); }
   font-size: 0.78rem;
 }
 
+/* ===================== TABLE SCROLL WRAPPER ===================== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.table-wrap table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+}
+
+.table-wrap table th,
+.table-wrap table td {
+  white-space: nowrap;
+}
+
 /* ===================== RESPONSIVE ===================== */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .table-wrap {
+    min-width: 0;
+  }
+
+  table.table-list {
+    min-width: 600px;
+  }
+}
+
+/* Mobile landscape */
 @media (max-width: 768px) {
   .products-page,
   .users-page,
@@ -686,6 +720,10 @@ tbody tr:hover { background: rgba(108,99,255,0.04); }
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+  }
+
+  .page-header .btn-action {
+    width: 100%;
   }
 
   .form-row {
@@ -700,8 +738,18 @@ tbody tr:hover { background: rgba(108,99,255,0.04); }
   .auth-body {
     padding: 1.25rem 1.5rem;
   }
+
+  .modal {
+    width: calc(100% - 1.5rem);
+    margin: 0.75rem auto;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+  }
 }
 
+/* Mobile portrait */
 @media (max-width: 640px) {
   .products-page,
   .users-page {
@@ -721,33 +769,74 @@ tbody tr:hover { background: rgba(108,99,255,0.04); }
   }
 
   .modal-footer {
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
-  table {
-    display: block;
-    overflow-x: auto;
+  .modal-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table-wrap {
+    border-radius: 8px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+    gap: 0.5rem;
   }
 }
 
+/* Small phones */
 @media (max-width: 480px) {
+  .products-page,
+  .users-page,
+  .profile-page {
+    padding: 0.75rem;
+  }
+
   .page-title h1 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+  }
+
+  .page-title p {
+    font-size: 0.8rem;
   }
 
   .auth-header h1 {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
   }
 
   .auth-header {
-    padding: 1.5rem 1.5rem 1.25rem;
+    padding: 1.25rem 1.25rem 1rem;
   }
 
   .auth-body {
-    padding: 1.25rem 1.25rem;
+    padding: 1rem 1.1rem;
   }
 
   .auth-footer {
-    padding: 0.85rem 1.25rem 1.25rem;
+    padding: 0.75rem 1.1rem 1.1rem;
+  }
+
+  .modal {
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  .modal-content {
+    border-radius: 0;
+    max-height: 100vh;
+  }
+
+  .modal-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .modal-body {
+    padding: 1rem 1.25rem;
   }
 }

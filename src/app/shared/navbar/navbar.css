@@ -24,6 +24,7 @@
   gap: 0.6rem;
   text-decoration: none;
   margin-right: 1rem;
+  flex-shrink: 0;
 }
 
 .brand-icon {
@@ -88,10 +89,54 @@
   border-radius: 20px;
 }
 
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s;
+}
+
+.hamburger:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #9399b2;
+  border-radius: 2px;
+  transition: 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 /* User button */
 .navbar-user {
   position: relative;
   margin-left: auto;
+  flex-shrink: 0;
 }
 
 .user-btn {
@@ -228,3 +273,88 @@
 
 .dropdown-item.danger { color: #f87171; }
 .dropdown-item.danger:hover { background: rgba(248,113,113,0.08); }
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    padding: 0 1rem;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 58px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar-links {
+    display: none;
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem 0 0.75rem;
+    gap: 2px;
+  }
+
+  .navbar-links.open {
+    display: flex;
+    animation: slideDown 0.2s ease;
+  }
+
+  .nav-link {
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .user-btn svg:not(.rotated) {
+    display: none;
+  }
+
+  .user-btn {
+    padding: 0.35rem;
+    border-radius: 50%;
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dropdown {
+    position: fixed;
+    top: 58px;
+    right: 0.75rem;
+    left: auto;
+    min-width: 220px;
+  }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .navbar-inner {
+    padding: 0 0.75rem;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
+  }
+
+  .dropdown {
+    right: 0.5rem;
+    left: 0.5rem;
+    min-width: auto;
+  }
+}

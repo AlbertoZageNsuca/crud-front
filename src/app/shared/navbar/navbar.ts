@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, NavigationEnd } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService, User } from '../../auth.service';
-import { Subscription, filter } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -14,6 +14,7 @@ import { Subscription, filter } from 'rxjs';
 export class NavbarComponent implements OnInit, OnDestroy {
   user: User | null = null;
   menuOpen = false;
+  mobileMenuOpen = false;
   private sub = new Subscription();
 
   constructor(private auth: AuthService, private router: Router) {}
@@ -38,17 +39,25 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   logout(): void {
+    this.mobileMenuOpen = false;
+    this.menuOpen = false;
     this.auth.logout().subscribe({
       next: () => this.router.navigate(['/login']),
       error: () => this.router.navigate(['/login'])
     });
   }
 
-  toggleMenu(): void {
+  toggleUserMenu(): void {
     this.menuOpen = !this.menuOpen;
   }
 
-  closeMenu(): void {
+  toggleMobileMenu(): void {
+    this.mobileMenuOpen = !this.mobileMenuOpen;
     this.menuOpen = false;
+  }
+
+  closeAll(): void {
+    this.menuOpen = false;
+    this.mobileMenuOpen = false;
   }
 }

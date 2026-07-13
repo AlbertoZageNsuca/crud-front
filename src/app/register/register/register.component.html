@@ -10,32 +10,67 @@
       <p>Cria a tua conta</p>
     </div>
 
-    <div class="auth-body">
+    <div class="auth-body" [formGroup]="form">
       @if (error) {
         <div class="alert-error">{{ error }}</div>
       }
 
       <div class="form-group">
         <label for="name">Nome</label>
-        <input id="name" type="text" [(ngModel)]="form.name" placeholder="O teu nome"/>
+        <input id="name" type="text" formControlName="name" placeholder="O teu nome"
+          [class.input-error]="f['name'].touched && f['name'].invalid"
+          [class.input-valid]="f['name'].touched && f['name'].valid"/>
+        @if (f['name'].touched && f['name'].errors) {
+          <span class="field-error">
+            @if (f['name'].errors['required']) { Nome obrigatório. }
+            @else if (f['name'].errors['minlength']) { Mínimo de 2 caracteres. }
+          </span>
+        }
       </div>
 
       <div class="form-group">
         <label for="email">Email</label>
-        <input id="email" type="email" [(ngModel)]="form.email" placeholder="teu@email.com"/>
+        <input id="email" type="email" formControlName="email" placeholder="teu@email.com"
+          [class.input-error]="f['email'].touched && f['email'].invalid"
+          [class.input-valid]="f['email'].touched && f['email'].valid"/>
+        @if (f['email'].touched && f['email'].errors) {
+          <span class="field-error">
+            @if (f['email'].errors['required']) { Email obrigatório. }
+            @else if (f['email'].errors['email']) { Email inválido. }
+          </span>
+        }
       </div>
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input id="password" type="password" [(ngModel)]="form.password" placeholder="••••••••"/>
+        <input id="password" type="password" formControlName="password" placeholder="••••••••"
+          [class.input-error]="f['password'].touched && f['password'].invalid"
+          [class.input-valid]="f['password'].touched && f['password'].valid"/>
+        @if (f['password'].touched && f['password'].errors) {
+          <span class="field-error">
+            @if (f['password'].errors['required']) { Password obrigatória. }
+            @else if (f['password'].errors['minlength']) { Mínimo de 6 caracteres. }
+          </span>
+        }
       </div>
 
       <div class="form-group">
         <label for="confirm">Confirmar Password</label>
-        <input id="confirm" type="password" [(ngModel)]="form.password_confirmation" placeholder="••••••••"/>
+        <input id="confirm" type="password" formControlName="password_confirmation" placeholder="••••••••"
+          [class.input-error]="f['password_confirmation'].touched && f['password_confirmation'].invalid"
+          [class.input-valid]="f['password_confirmation'].touched && f['password_confirmation'].valid && !form.errors?.['passwordMismatch']"/>
+        @if (f['password_confirmation'].touched && f['password_confirmation'].errors) {
+          <span class="field-error">
+            @if (f['password_confirmation'].errors['required']) { Confirmação obrigatória. }
+            @else if (f['password_confirmation'].errors['passwordMismatch']) { As passwords não coincidem. }
+          </span>
+        }
+        @if (f['password_confirmation'].touched && !f['password_confirmation'].errors && form.errors?.['passwordMismatch']) {
+          <span class="field-error">As passwords não coincidem.</span>
+        }
       </div>
 
-      <button class="btn-submit" (click)="register()" [disabled]="loading">
+      <button class="btn-submit" (click)="register()" [disabled]="loading || (form.touched && form.invalid)">
         @if (loading) {
           <span class="spinner"></span> A registar...
         } @else {

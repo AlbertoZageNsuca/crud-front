@@ -463,6 +463,18 @@ tbody tr:hover { background: rgba(108,99,255,0.04); }
   box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
 }
 
+.form-group input.input-error,
+.form-group select.input-error {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(245,83,79,0.12);
+}
+
+.form-group input.input-valid,
+.form-group select.input-valid {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(62,207,142,0.1);
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

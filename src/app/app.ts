@@ -24,7 +24,4 @@ export class App {
       this.showNavbar = !this.noNavbarRoutes.includes(e.urlAfterRedirects);
     });
   }
-  get isAdmin():boolean{
-    return this.authService.isAdmin();
-  }
 }

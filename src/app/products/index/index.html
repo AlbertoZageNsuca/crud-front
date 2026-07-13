@@ -81,25 +81,35 @@
 
 <!-- Modal Create -->
 <app-modal title="Novo Produto" icon="create" [isOpen]="showCreateModal" (closed)="closeModals()">
-  <div class="modal-body">
+  <div class="modal-body" [formGroup]="createForm">
     <div class="form-group">
       <label>Nome do Produto</label>
-      <input type="text" [(ngModel)]="newProduct.name" placeholder="Ex: Smartphone XYZ" [class.input-error]="createErrors['name']"/>
-      @if (createErrors['name']) {
-        <span class="field-error">{{ createErrors['name'] }}</span>
+      <input type="text" formControlName="name" placeholder="Ex: Smartphone XYZ"
+        [class.input-error]="createForm.get('name')!.touched && createForm.get('name')!.invalid"
+        [class.input-valid]="createForm.get('name')!.touched && createForm.get('name')!.valid"/>
+      @if (createForm.get('name')!.touched && createForm.get('name')!.errors) {
+        <span class="field-error">
+          @if (createForm.get('name')!.errors!['required']) { Nome obrigatório. }
+          @else if (createForm.get('name')!.errors!['minlength']) { Mínimo de 2 caracteres. }
+        </span>
       }
     </div>
     <div class="form-group">
       <label>Preco (Kz)</label>
-      <input type="number" [(ngModel)]="newProduct.price" placeholder="0.00" step="0.01" min="0" [class.input-error]="createErrors['price']"/>
-      @if (createErrors['price']) {
-        <span class="field-error">{{ createErrors['price'] }}</span>
+      <input type="number" formControlName="price" placeholder="0.00" step="0.01" min="0"
+        [class.input-error]="createForm.get('price')!.touched && createForm.get('price')!.invalid"
+        [class.input-valid]="createForm.get('price')!.touched && createForm.get('price')!.valid"/>
+      @if (createForm.get('price')!.touched && createForm.get('price')!.errors) {
+        <span class="field-error">
+          @if (createForm.get('price')!.errors!['required']) { Preço obrigatório. }
+          @else if (createForm.get('price')!.errors!['min']) { Preço não pode ser negativo. }
+        </span>
       }
     </div>
   </div>
   <div class="modal-footer">
     <button class="btn-cancel" (click)="closeModals()">Cancelar</button>
-    <button class="btn-confirm create" (click)="createProduct()">
+    <button class="btn-confirm create" (click)="createProduct()" [disabled]="createForm.invalid && createForm.touched">
       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
       </svg>
@@ -110,25 +120,35 @@
 
 <!-- Modal Edit -->
 <app-modal title="Editar Produto" icon="edit" [isOpen]="showEditModal" (closed)="closeModals()">
-  <div class="modal-body">
+  <div class="modal-body" [formGroup]="editForm">
     <div class="form-group">
       <label>Nome do Produto</label>
-      <input type="text" [(ngModel)]="editProduct.name" placeholder="Nome do produto" [class.input-error]="editErrors['name']"/>
-      @if (editErrors['name']) {
-        <span class="field-error">{{ editErrors['name'] }}</span>
+      <input type="text" formControlName="name" placeholder="Nome do produto"
+        [class.input-error]="editForm.get('name')!.touched && editForm.get('name')!.invalid"
+        [class.input-valid]="editForm.get('name')!.touched && editForm.get('name')!.valid"/>
+      @if (editForm.get('name')!.touched && editForm.get('name')!.errors) {
+        <span class="field-error">
+          @if (editForm.get('name')!.errors!['required']) { Nome obrigatório. }
+          @else if (editForm.get('name')!.errors!['minlength']) { Mínimo de 2 caracteres. }
+        </span>
       }
     </div>
     <div class="form-group">
       <label>Preco (Kz)</label>
-      <input type="number" [(ngModel)]="editProduct.price" placeholder="0.00" step="0.01" min="0" [class.input-error]="editErrors['price']"/>
-      @if (editErrors['price']) {
-        <span class="field-error">{{ editErrors['price'] }}</span>
+      <input type="number" formControlName="price" placeholder="0.00" step="0.01" min="0"
+        [class.input-error]="editForm.get('price')!.touched && editForm.get('price')!.invalid"
+        [class.input-valid]="editForm.get('price')!.touched && editForm.get('price')!.valid"/>
+      @if (editForm.get('price')!.touched && editForm.get('price')!.errors) {
+        <span class="field-error">
+          @if (editForm.get('price')!.errors!['required']) { Preço obrigatório. }
+          @else if (editForm.get('price')!.errors!['min']) { Preço não pode ser negativo. }
+        </span>
       }
     </div>
   </div>
   <div class="modal-footer">
     <button class="btn-cancel" (click)="closeModals()">Cancelar</button>
-    <button class="btn-confirm edit" (click)="updateProduct()">
+    <button class="btn-confirm edit" (click)="updateProduct()" [disabled]="editForm.invalid && editForm.touched">
       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
       </svg>

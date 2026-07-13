@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { BehaviorSubject, Observable, switchMap, tap, shareReplay } from 'rxjs';
 
 export interface LoginPayload {
   email: string;
@@ -31,26 +31,29 @@ export interface User {
 export class AuthService {
   private apiURL = 'https://api-laravel-jwt.onrender.com/api';
 
-  constructor(private http: HttpClient) {}
+  private userSubject = new BehaviorSubject<User | null>(null);
+  user$ = this.userSubject.asObservable();
 
-  login(payload: LoginPayload): Observable<AuthResponse> {
+  constructor(private http: HttpClient) {
+    if (this.isLoggedIn()) {
+      this.fetchMe().subscribe();
+    }
+  }
+
+  login(payload: LoginPayload): Observable<User> {
     return this.http.post<AuthResponse>(`${this.apiURL}/login`, payload).pipe(
-      tap(res => {
+      switchMap(res => {
         localStorage.setItem('token', res.access_token);
-        this.me().subscribe(user => {
-          localStorage.setItem('role', user.role);
-        });
+        return this.fetchMe();
       })
     );
   }
 
-  register(payload: RegisterPayload): Observable<AuthResponse> {
+  register(payload: RegisterPayload): Observable<User> {
     return this.http.post<AuthResponse>(`${this.apiURL}/register`, payload).pipe(
-      tap(res => {
+      switchMap(res => {
         localStorage.setItem('token', res.access_token);
-        this.me().subscribe(user => {
-          localStorage.setItem('role', user.role);
-        });
+        return this.fetchMe();
       })
     );
   }
@@ -60,16 +63,33 @@ export class AuthService {
       tap(() => {
         localStorage.removeItem('token');
         localStorage.removeItem('role');
+        this.userSubject.next(null);
       })
     );
   }
 
   me(): Observable<User> {
-    return this.http.get<User>(`${this.apiURL}/me`);
+    const cached = this.userSubject.value;
+    if (cached) {
+      return new Observable<User>(sub => { sub.next(cached); sub.complete(); });
+    }
+    return this.fetchMe();
   }
 
-  updateProfile(data: Partial<User>): Observable<any> {
-    return this.http.put(`${this.apiURL}/profile`, data); 
+  fetchMe(): Observable<User> {
+    return this.http.get<User>(`${this.apiURL}/me`).pipe(
+      tap(user => {
+        localStorage.setItem('role', user.role);
+        this.userSubject.next(user);
+      }),
+      shareReplay(1)
+    );
+  }
+
+  updateProfile(data: Partial<User>): Observable<User> {
+    return this.http.put<User>(`${this.apiURL}/profile`, data).pipe(
+      tap(user => this.userSubject.next(user))
+    );
   }
 
   getToken(): string | null {
@@ -77,7 +97,7 @@ export class AuthService {
   }
 
   getRole(): string | null {
-    return localStorage.getItem('role');
+    return this.userSubject.value?.role ?? localStorage.getItem('role');
   }
 
   isLoggedIn(): boolean {
@@ -86,9 +106,5 @@ export class AuthService {
 
   isAdmin(): boolean {
     return this.getRole() === 'admin';
-  }
-
-  getCachedUser():null {
-    return null;
   }
 }

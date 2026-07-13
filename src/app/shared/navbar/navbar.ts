@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService, User } from '../../auth.service';
-import { filter } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -11,26 +11,21 @@ import { filter } from 'rxjs';
   templateUrl: './navbar.html',
   styleUrl: './navbar.css'
 })
-export class NavbarComponent implements OnInit {
+export class NavbarComponent implements OnInit, OnDestroy {
   user: User | null = null;
   menuOpen = false;
+  private sub = new Subscription();
 
   constructor(private auth: AuthService, private router: Router) {}
 
   ngOnInit(): void {
-    this.loadUser();
-    this.router.events.pipe(
-      filter(e => e instanceof NavigationEnd)
-    ).subscribe(() => this.loadUser());
+    this.sub.add(
+      this.auth.user$.subscribe(u => this.user = u)
+    );
   }
 
-  private loadUser(): void {
-     if (this.auth.isLoggedIn()) {
-      this.auth.me().subscribe({
-        next: (u) => this.user = u,
-        error: () => {}
-      });
-    }
+  ngOnDestroy(): void {
+    this.sub.unsubscribe();
   }
 
   get isAdmin(): boolean {

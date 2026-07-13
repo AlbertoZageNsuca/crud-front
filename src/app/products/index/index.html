@@ -102,7 +102,7 @@
       @if (createForm.get('price')!.touched && createForm.get('price')!.errors) {
         <span class="field-error">
           @if (createForm.get('price')!.errors!['required']) { Preço obrigatório. }
-          @else if (createForm.get('price')!.errors!['min']) { Preço não pode ser negativo. }
+          @else if (createForm.get('price')!.errors!['min']) { Preço deve ser maior que 0. }
         </span>
       }
     </div>
@@ -141,7 +141,7 @@
       @if (editForm.get('price')!.touched && editForm.get('price')!.errors) {
         <span class="field-error">
           @if (editForm.get('price')!.errors!['required']) { Preço obrigatório. }
-          @else if (editForm.get('price')!.errors!['min']) { Preço não pode ser negativo. }
+          @else if (editForm.get('price')!.errors!['min']) { Preço deve ser maior que 0. }
         </span>
       }
     </div>

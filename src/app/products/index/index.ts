@@ -31,12 +31,12 @@ export class Index implements OnInit, OnDestroy {
 
     this.createForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2)]],
-      price: [0, [Validators.required, Validators.min(0)]]
+      price: [null, [Validators.required, Validators.min(0.01)]]
     });
 
     this.editForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2)]],
-      price: [0, [Validators.required, Validators.min(0)]]
+      price: [null, [Validators.required, Validators.min(0.01)]]
     });
   }
 
